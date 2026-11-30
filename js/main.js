@@ -95,8 +95,12 @@ function chooseAudience(aud) {
     window.scrollTo(0, 0);
     $('hero-heading').focus({ preventScroll: true }); // 기존 첫 화면 그대로
   } else {
-    $('benefit-list-heading').scrollIntoView({ block: 'start' });
-    $('benefit-list-heading').focus({ preventScroll: true });
+    // 고정 헤더 높이만큼 띄워서 스크롤 (모바일은 검색창이 줄바꿈되어 헤더가 더 높다)
+    const heading = $('benefit-list-heading');
+    const header = document.querySelector('.site-header');
+    const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+    window.scrollTo({ top: heading.getBoundingClientRect().top + window.scrollY - offset, behavior: 'auto' });
+    heading.focus({ preventScroll: true });
   }
 }
 
