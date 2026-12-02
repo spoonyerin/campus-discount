@@ -2,7 +2,6 @@
 import { computeStatus, formatValidity, MSG_UNKNOWN, uncheckedItems, endingSoonLabel, isEmpty } from './data.js';
 import { AUDIENCES, MSG_NO_TARGET, guideFor, nextSteps } from './audience.js';
 
-const PHONE_RE = /(0\d{1,2}-\d{3,4}-\d{4})/g;
 
 export const PLACEHOLDER_IMG = 'assets/img/placeholder.svg';
 
@@ -152,16 +151,6 @@ function locationsContent(locs) {
       el('span', { class: 'visually-hidden' }, ' (새 창)'))])));
 }
 
-/** 문의처 글 속 전화번호를 모두 tel: 링크로 바꾼다. 글에 번호가 없고 tel만 있으면 뒤에 붙인다. */
-function contactContent(c) {
-  if (!c || (!c.tel && !c.label)) return null;
-  const tel = (n) => el('a', { href: `tel:${n.replace(/[^0-9+]/g, '')}` }, n);
-  const label = c.label || '';
-  const parts = label.split(PHONE_RE).map((part, i) => (i % 2 ? tel(part) : part));
-  const hasPhone = parts.length > 1;
-  return el('p', {}, parts, !hasPhone && c.tel && [label && ' ', tel(c.tel)]);
-}
-
 /**
  * 상세 패널 내용을 만든다. 음성 영역(.voice)은 audio.js가 연결한다.
  * 표시 순서: 혜택명 → (추가 확인 필요) → 핵심 혜택 → 대상/이용 방법/기간/조건/제외·유의사항 → (대상자 안내·도움말) → 이미지 → 음성 → 공식 링크 → 출처·확인일
@@ -198,7 +187,6 @@ export function renderDetail(b, now, { onClose, onOpenOther, others = [], audien
   links.push(externalLink(b.links.source, '출처 공지 보기', links.length ? 'btn btn--ghost' : 'btn btn--navy'));
 
   const locs = locationsContent(b.locations);
-  const contact = contactContent(b.contact);
 
   return [
     el('div', { class: 'detail__top' },
@@ -228,8 +216,7 @@ export function renderDetail(b, now, { onClose, onOpenOther, others = [], audien
         fact('기간', validityContent(b, now)),
         fact('조건', listOrUnknown(b.conditions)),
         fact('제외·유의사항', listOrUnknown(b.exceptions)),
-        locs && fact('장소', locs),
-        contact && fact('문의', contact))),
+        locs && fact('장소', locs))), // 문의처 칸은 팀 결정으로 표시하지 않음 (데이터의 contact는 남겨 둠)
 
     // 대상자 안내는 혜택 설명 뒤에 둔다 (상세를 열 때마다 맨 위에서 다시 읽지 않도록)
     guideBox(b, audience, notes),

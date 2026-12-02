@@ -164,7 +164,7 @@ check('U13', '전체 → 기존 순서와 같음', order('all'), lib.sortBenefit
 const ended = { ...tB, id: 't8', sourceNo: '908', validity: { start: null, end: '11-01', year: 2026 } };
 const tD = T(9, ['성균관대학교 재학생 및 휴학생'], { howTo: ['네이버에서 검색 후 네이버 예약', '신청: 네이버 예약(직접 URL 확인 안 됨)'] });
 check('U15', '다음 행동: 다른 단계와 겹치는 "신청:" 메모는 뺌', aud.nextSteps(tD, 'b').includes('신청: 네이버 예약(직접 URL 확인 안 됨)'), false);
-check('U16', 'B 다음 행동: 확인되지 않은 학적만 짚어 안내', aud.nextSteps(tB, 'b').at(-2), '수료생이라면 이용 전 문의처나 공식 링크에서 먼저 확인하세요.');
+check('U16', 'B 다음 행동: 확인되지 않은 학적만 짚어 안내', aud.nextSteps(tB, 'b').at(-2), '수료생이라면 이용 전 공식 링크나 출처 공지에서 먼저 확인하세요.');
 const tTime = T(10, ['성균관대학교 학부생'], { conditions: ['평일 15시 이후, 주말 전 시간대 방문 시'] });
 check('U17', '이용 시간 조건 → "다른 조건이 있어요" + 조건 원문 (A 프롬프트)', aud.autoGuide(tTime, 'a').at(-1), '다른 조건이 있어요: 평일 15시 이후, 주말 전 시간대 방문 시.');
 const tNoTargetTime = T(11, [], { conditions: ['월~목요일에만 사용 가능'] });

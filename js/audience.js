@@ -131,10 +131,10 @@ export function nextSteps(b, aud) {
   });
   if (aud === 'b') {
     const m = matchB(b);
-    if (!m) steps.push('내 학적 상태가 대상인지 이용 전 문의처나 공식 링크에서 먼저 확인하세요.');
-    else if (m.missing.length) steps.push(`${joinWords(m.missing)}이라면 이용 전 문의처나 공식 링크에서 먼저 확인하세요.`);
+    if (!m) steps.push('내 학적 상태가 대상인지 이용 전 공식 링크나 출처 공지에서 먼저 확인하세요.');
+    else if (m.missing.length) steps.push(`${joinWords(m.missing)}이라면 이용 전 공식 링크나 출처 공지에서 먼저 확인하세요.`);
   } else if (aud === 'a' && matchA(b) !== 'yes') {
-    steps.push('학부 재학생이 대상인지 확실하지 않다면 이용 전 문의처나 공식 링크에서 먼저 확인하세요.');
+    steps.push('학부 재학생이 대상인지 확실하지 않다면 이용 전 공식 링크나 출처 공지에서 먼저 확인하세요.');
   }
   steps.push(b.links && b.links.apply ? '아래 "신청하기" 버튼으로 신청하세요.' : '아래 링크에서 최종 조건을 확인하세요.');
   return steps;
