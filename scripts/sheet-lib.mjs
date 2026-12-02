@@ -277,3 +277,35 @@ export function nextIdent(map, existing) {
   const no = String(Math.max(0, ...nums) + 1).padStart(3, '0');
   return { id: `benefit-${no}`, sourceNo: no };
 }
+
+// ----- 팀 결정 덮어쓰기 (data/overrides.json) -----
+
+/**
+ * 시트 변환 결과에 팀 결정 사항을 덮어쓴다. 여러 번 적용해도 결과가 같다(멱등).
+ * @returns {{ list: object[], notes: string[] }} notes: 적용 내용·맞는 항목이 없던 규칙
+ */
+export function applyOverrides(list, overrides) {
+  const items = (overrides && overrides.items) || {};
+  const notes = [];
+  const ids = new Set(list.map((b) => b.id));
+  for (const id of Object.keys(items)) {
+    if (!ids.has(id) && !items[id].hide) notes.push(`덮어쓰기: '${id}' 혜택이 없어 건너뜀`);
+  }
+  const out = [];
+  for (const src of list) {
+    const o = items[src.id];
+    if (!o) { out.push(src); continue; }
+    if (o.hide) { notes.push(`덮어쓰기: ${src.sourceNo} ${src.name} 목록에서 뺌`); continue; }
+    const b = structuredClone(src);
+    for (const [key, value] of Object.entries(o.set || {})) b[key] = structuredClone(value);
+    let unv = Array.isArray(b.unverified) ? b.unverified : [];
+    for (const e of o.edit || []) {
+      unv = unv.map((u) => (u.message.includes(e.match)
+        ? { field: e.field || u.field, message: e.message || u.message } : u));
+    }
+    for (const d of o.drop || []) unv = unv.filter((u) => !u.message.includes(d));
+    b.unverified = unv;
+    out.push(b);
+  }
+  return { list: out, notes };
+}

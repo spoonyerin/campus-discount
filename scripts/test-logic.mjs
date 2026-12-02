@@ -172,5 +172,23 @@ check('U18', '대상 정보 없음이어도 이용 시간 조건은 함께 표�
 check('U19', '시간과 무관한 조건은 추가 조건으로 보지 않음', aud.extraConditions(T(12, ['성균관대학교 학부생'], { conditions: ['학생증 인증'] })), null);
 check('U14','대상 일치여도 종료된 혜택은 맨 아래', lib.sortBenefits([ended, tG], day('2026-11-26'), 'default', (b) => aud.audienceRank(b, 'b')).map((b) => b.id), ['t5', 't8']);
 
+console.log('\n[11] 팀 결정 덮어쓰기 (data/overrides.json)');
+const ov = { items: {
+  t1: { set: { validity: { start: '08-14', end: '11-30', year: 2026, note: 'n' } }, drop: ['삭제할'], edit: [{ match: '옮길', field: 'conditions' }] },
+  t2: { hide: true },
+  t3: { set: { validity: { start: '09-01', end: null, year: 2026, ended: true, note: '근거' } } },
+} };
+const ovBase = [
+  T(1, ['성균관대학교 학부생'], { unverified: [{ field: 'validity', message: '삭제할 항목' }, { field: 'validity', message: '옮길 항목' }] }),
+  T(2, ['성균관대학교 학생']), T(3, ['성균관대학교 학생'], { validity: null }),
+];
+const once = sheet.applyOverrides(ovBase, ov).list;
+check('O1', 'hide는 목록에서 빼고, drop·edit는 해당 확인 항목만 바꿈',
+  [once.map((b) => b.id), once[0].unverified], [['t1', 't3'], [{ field: 'conditions', message: '옮길 항목' }]]);
+check('O2', '두 번 적용해도 결과가 같음(멱등)', sheet.applyOverrides(once, ov).list, once);
+check('O3', '종료일을 몰라도 ended: true면 종료', lib.computeStatus(once[1], day('2026-12-03')), 'expired');
+check('O4', 'ended: true인데 근거(note)가 없으면 스키마 오류',
+  lib.validateBenefits([{ ...once[1], validity: { ...once[1].validity, note: '' } }]).errors.length > 0, true);
+
 console.log(`\n합계: 통과 ${pass} / 실패 ${fail}`);
 process.exit(fail ? 1 : 0);

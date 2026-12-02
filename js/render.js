@@ -147,7 +147,9 @@ function validityContent(b, now) {
 
 function locationsContent(locs) {
   if (isEmpty(locs)) return null;
-  return el('ul', {}, locs.map((l) => el('li', {}, l.label && el('strong', {}, l.label), l.label && ' — ', l.address)));
+  return el('ul', {}, locs.map((l) => el('li', {}, l.label && el('strong', {}, l.label), l.label && ' — ', l.address,
+    l.url && [' ', el('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.urlLabel || '예약 링크',
+      el('span', { class: 'visually-hidden' }, ' (새 창)'))])));
 }
 
 /** 문의처 글 속 전화번호를 모두 tel: 링크로 바꾼다. 글에 번호가 없고 tel만 있으면 뒤에 붙인다. */

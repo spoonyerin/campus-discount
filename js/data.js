@@ -82,11 +82,17 @@ export function validateBenefits(list) {
       if (url && /[?&]utm_/.test(url)) warnings.push(`${where}: links.${key}에 추적용 utm 쿼리가 남아 있습니다`);
     }
 
+    (Array.isArray(b.locations) ? b.locations : []).forEach((l) => {
+      if (l && l.url != null && !isHttpUrl(l.url)) itemErrors.push(`locations.url URL 형식 오류: ${l.url}`);
+    });
+
     const v = b.validity;
     if (v != null) {
       if (v.start != null && !MMDD_RE.test(v.start)) itemErrors.push(`validity.start는 MM-DD 형식이어야 합니다`);
       if (v.end != null && !MMDD_RE.test(v.end)) itemErrors.push(`validity.end는 MM-DD 형식이어야 합니다`);
       if (v.year != null && !Number.isInteger(v.year)) itemErrors.push(`validity.year는 정수 또는 null이어야 합니다`);
+      if (v.ended != null && typeof v.ended !== 'boolean') itemErrors.push(`validity.ended는 true/false여야 합니다`);
+      if (v.ended === true && isEmpty(v.note)) itemErrors.push(`validity.ended가 true이면 종료로 본 근거를 validity.note에 적어야 합니다`);
     }
     if (b.discount && b.discount.percent != null && typeof b.discount.percent !== 'number') {
       itemErrors.push('discount.percent는 숫자 또는 null이어야 합니다');
@@ -142,6 +148,7 @@ export function validityRange(v) {
 export function computeStatus(b, now = new Date()) {
   const today = startOfToday(now);
   const range = validityRange(b.validity);
+  if (b.validity && b.validity.ended === true) return 'expired'; // 종료일은 모르지만 팀이 종료를 확인한 경우 (note에 근거)
   if (range && today > range.end) return 'expired';
   if (range && range.start && today < range.start) return 'upcoming';
   if (needsCheck(b)) return 'needsCheck';

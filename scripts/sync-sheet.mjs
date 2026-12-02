@@ -9,12 +9,14 @@
 //   새 행은 자동으로 다음 번호와 benefit-<번호> id를 받는다. 혜택 이름을 바꾸면 새 행으로 취급하니 주의.
 // - 시트에 없는 기존 항목(origin이 'sheet'가 아닌 것, 예: 001 훠궈·002 TOEIC)은 그대로 둔다.
 // - 이미지 대체 텍스트·음성 대본(media.imageAlt, media.audioScript)은 JSON에 직접 쓴 값을 유지한다.
+// - 팀이 정한 수정 사항(data/overrides.json)은 변환 뒤에 매번 덮어쓴다.
+//   node scripts/sync-sheet.mjs --overrides-only  시트를 받지 않고 지금 benefits.json에 덮어쓰기만 적용
 // - 스키마 오류가 있으면 파일을 쓰지 않고 종료 코드 1로 끝난다.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateBenefits } from '../js/data.js';
-import { parseCsv, rowToBenefit, nameKey, nextIdent, COLUMNS } from './sheet-lib.mjs';
+import { parseCsv, rowToBenefit, nameKey, nextIdent, applyOverrides, COLUMNS } from './sheet-lib.mjs';
 
 const SHEET_ID = '163k8Bh5qnz6pPGRP0ZvIk3OUeWuIdM2AmV6yDtxL5WQ';
 const SHEET_GID = '510695126';
@@ -24,9 +26,24 @@ const SHEET_CSV_URL = process.env.SHEET_CSV_URL
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data/benefits.json');
 const MAP = path.join(ROOT, 'data/sheet-map.json');
+const OVERRIDES = path.join(ROOT, 'data/overrides.json');
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const fileArg = args.includes('--file') ? args[args.indexOf('--file') + 1] : null;
+const overridesOnly = args.includes('--overrides-only');
+const overrides = fs.existsSync(OVERRIDES) ? JSON.parse(fs.readFileSync(OVERRIDES, 'utf8')) : null;
+
+if (overridesOnly) {
+  const existing = JSON.parse(fs.readFileSync(DATA, 'utf8'));
+  const { list, notes } = applyOverrides(existing, overrides);
+  notes.forEach((m) => console.log(`  - ${m}`));
+  const { errors } = validateBenefits(list);
+  if (errors.length) { errors.forEach((e) => console.log(`  [오류] ${e}`)); process.exit(1); }
+  if (!dryRun) fs.writeFileSync(DATA, `${JSON.stringify(list, null, 2)}
+`);
+  console.log(`덮어쓰기 적용 ${dryRun ? '(--dry-run, 파일 안 바꿈)' : '완료'}: 혜택 ${list.length}건`);
+  process.exit(0);
+}
 
 async function readSheet() {
   if (fileArg) return fs.readFileSync(fileArg, 'utf8');
@@ -82,7 +99,9 @@ for (const row of rows) {
 const producedIds = new Set(produced.map((b) => b.id));
 const kept = existing.filter((b) => b.origin !== 'sheet' && !producedIds.has(b.id));
 const removed = existing.filter((b) => b.origin === 'sheet' && !producedIds.has(b.id));
-const next = [...kept, ...produced].sort((a, b) => String(a.sourceNo).localeCompare(String(b.sourceNo)));
+const merged = [...kept, ...produced].sort((a, b) => String(a.sourceNo).localeCompare(String(b.sourceNo)));
+const { list: next, notes: overrideNotes } = applyOverrides(merged, overrides);
+overrideNotes.forEach((m) => warn(m));
 
 const { valid, errors, warnings: schemaWarnings } = validateBenefits(next);
 
