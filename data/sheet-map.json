@@ -88,5 +88,45 @@
     "name": "노트북 무료 대여",
     "id": "laptop-rental",
     "sourceNo": "020"
+  },
+  {
+    "name": "랩스탠다드 2027 대비 PSAT 전국모의고사 1회차 무료 응시",
+    "id": "benefit-021",
+    "sourceNo": "021"
+  },
+  {
+    "name": "성균관대학교 Google Workspace 무료 이용",
+    "id": "benefit-022",
+    "sourceNo": "022"
+  },
+  {
+    "name": "Microsoft Office 365 학교 라이선스 이용",
+    "id": "benefit-023",
+    "sourceNo": "023"
+  },
+  {
+    "name": "MATLAB Full Suite 학교 라이선스 이용",
+    "id": "benefit-024",
+    "sourceNo": "024"
+  },
+  {
+    "name": "SAS 9.4 학교 라이선스 이용",
+    "id": "benefit-025",
+    "sourceNo": "025"
+  },
+  {
+    "name": "STATA/SE 18 학교 라이선스 이용",
+    "id": "benefit-026",
+    "sourceNo": "026"
+  },
+  {
+    "name": "성균관대학교 학생보험 치료비 지원",
+    "id": "benefit-027",
+    "sourceNo": "027"
+  },
+  {
+    "name": "토익 스피킹 응시료 제휴 할인",
+    "id": "benefit-028",
+    "sourceNo": "028"
   }
 ]
