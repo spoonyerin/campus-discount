@@ -91,17 +91,9 @@ function chooseAudience(aud) {
   $('audience-gate').close();
   if (state.benefits.length) renderAll();
   if (reopened) { $('audience-change').focus(); return; }
-  if (aud === 'all') {
-    window.scrollTo(0, 0);
-    $('hero-heading').focus({ preventScroll: true }); // 기존 첫 화면 그대로
-  } else {
-    // 고정 헤더 높이만큼 띄워서 스크롤 (모바일은 검색창이 줄바꿈되어 헤더가 더 높다)
-    const heading = $('benefit-list-heading');
-    const header = document.querySelector('.site-header');
-    const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
-    window.scrollTo({ top: heading.getBoundingClientRect().top + window.scrollY - offset, behavior: 'auto' });
-    heading.focus({ preventScroll: true });
-  }
+  // 어떤 상황을 골라도 안내 영상이 있는 첫 화면부터 보여 준다(목록 순서는 위에서 이미 바뀜)
+  window.scrollTo(0, 0);
+  $('hero-heading').focus({ preventScroll: true });
 }
 
 function setupGate() {
