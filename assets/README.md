@@ -35,9 +35,9 @@ python scripts/media/make-media.py --only audio   # images | audio | video 중 �
 | 혜택 이미지 | `img/benefits/<혜택 id>.webp` (아래 표) | WebP, 가로 800px 내외, 150KB 이하 | 임시 |
 | 장면 이미지 | `img/scenes/scene-1.webp` ~ `scene-4.webp` | WebP, 16:10, 150KB 이하 | 임시 |
 | 음성 | `audio/<혜택 id>.mp3` (아래 표) | mp3, 모노, 64~96kbps | 팀 제작 19개(클로바더빙) · 시트 추가분 benefit-021~027은 없음 |
-| 영상 | `video/intro.mp4` | H.264/AAC, 720p, 10MB 이하 | 임시 |
-| 영상 포스터 | `video/intro-poster.webp` | 영상 첫 화면 캡처 | 임시 |
-| 영상 자막 | `video/intro.ko.vtt` | WebVTT, 한 큐 2줄 이하 | 임시 (영상 길이에 맞춤) |
+| 영상 | `video/intro.mp4` | H.264/AAC, 720p, 10MB 이하 | 팀 제작 (68초, 4.3MB, 화면 자막 포함) |
+| 영상 포스터 | `video/intro-poster.webp` | 영상 첫 화면 캡처 | 팀 영상 0.3초 화면 캡처 |
+| 영상 자막 | `video/intro.ko.vtt` | WebVTT, 한 큐 2줄 이하 | 팀 영상 화면 자막과 같은 문구·시간. 화면에 자막이 있어 기본으로 끔(컨트롤에서 켤 수 있음) |
 | 공유 미리보기 | `img/og.webp` | 1200×630 | 임시 |
 | 자리표시자 | `img/placeholder.svg`, `img/favicon.svg` | 팀이 직접 작성한 SVG (외부 소스 없음) | 완료 |
 
@@ -73,7 +73,7 @@ python scripts/media/make-media.py --only audio   # images | audio | video 중 �
 - **로고·상표·실존 인물 얼굴·글자가 들어간 이미지 금지.** 글자는 HTML로 표시합니다.
 - 음성 대본은 `data/benefits.json`의 `media.audioScript`를 그대로 읽어 주세요. 대본은 공지 원문 내용만 담고 있습니다. 공지 내용이 바뀌면 대본과 음성을 함께 갱신합니다.
 - 이미지를 넣은 뒤 `data/benefits.json`의 `media.imageAlt`가 **실제 이미지 내용과 맞는지** 확인하고 고칩니다.
-- 영상 장면 2 나레이션은 실제 분야에 맞춰 "먼저, 음식점부터 어학·시험, 의료·건강까지!"로 바뀌었습니다(첫 화면 안내 카드·자막 동일). 영상 음성도 이 문구로 녹음해야 자막과 맞습니다. 분야가 늘거나 바뀌면 세 곳을 함께 고칩니다.
+- 팀 안내 영상(2026-12-04)은 사이트 사용 순서(내 상황 → 분야 → 카드 → 상세 → 음성 → 공식 링크)를 새 문구로 안내합니다. 자막 파일은 이 문구에 맞췄습니다. 영상을 못 불러올 때만 보이는 첫 화면 4단계 안내 카드는 예전 문구 그대로입니다. 영상을 다시 만들면 `intro.ko.vtt`도 함께 고칩니다.
 - 각 도구의 무료 한도·공개/상업 이용 조건은 수시로 바뀌므로 **파일을 넣기 전에 현재 약관을 확인**하고 아래 표에 날짜를 남깁니다.
 
 ## 제작 기록 (파일을 넣을 때 작성)
@@ -81,6 +81,7 @@ python scripts/media/make-media.py --only audio   # images | audio | video 중 �
 | 파일 | 제작 도구 | 생성일 | 프롬프트 요약 | 이용 조건 확인일 / 확인 내용 |
 |---|---|---|---|---|
 | 임시 파일 전체 (`assets/temp-media.json`) | 직접 작성한 SVG + Pillow·PyMuPDF(이미지), Windows 기본 음성 Microsoft Heami + LAME(음성), PyAV/FFmpeg(영상) | 2026-11-26 | 혜택·분야별 단순 일러스트, 대본은 `audioScript` 그대로 | (팀 확인 필요) / Windows 음성의 공개 사이트 사용 조건 |
+| 안내 영상 `video/intro.mp4` + 포스터·자막 | (팀 확인 필요: 제작 도구) | 2026-12-04 | 사이트 화면 녹화 + 일러스트 + 나레이션·화면 자막 | (팀 확인 필요) / 사용한 도구의 공개 웹사이트 사용 조건 |
 | 혜택 음성 19개 (`audio/<id>.mp3`, 007 DDP 제외) | 클로바더빙(CLOVA Dubbing) | 2026-12-04 | 각 혜택 `audioScript` 대본을 읽음 (mp3 모노 48kHz, 약 22~32초) | (팀 확인 필요) / 클로바더빙 결과물의 공개 웹사이트 사용 조건 |
 | (예) img/benefits/yonggah-hotpot.webp | (도구 이름) | YYYY-MM-DD | 훠궈 냄비와 재료, 로고·글자 없음 | YYYY-MM-DD / 공개 웹사이트 사용 가능 여부 |
 | | | | | |

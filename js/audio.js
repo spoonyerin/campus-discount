@@ -61,7 +61,7 @@ export function setupVoice(root, src, { autoplay }) {
 
 /**
  * 히어로 영상: 파일이 있으면 영상 블록을 보이고 4단계 카드를 숨긴다. 없으면 4단계 카드를 유지한다.
- * 기본 음소거 + 자막 표시. 소리 자동재생은 시도하지 않는다.
+ * 기본 음소거(자막은 영상 화면에 포함). 소리 자동재생은 시도하지 않는다.
  */
 export function setupHeroVideo() {
   const wrap = document.getElementById('hero-video-wrap');
@@ -73,8 +73,7 @@ export function setupHeroVideo() {
   video.addEventListener('loadedmetadata', () => {
     wrap.hidden = false;
     if (steps) steps.hidden = true;
-    const track = video.textTracks && video.textTracks[0];
-    if (track) track.mode = 'showing';
+    // 팀 영상은 화면에 자막이 이미 들어 있어 VTT 자막은 기본으로 켜지 않는다(겹침 방지). 컨트롤의 자막 메뉴로 켤 수 있다.
   }, { once: true });
   video.addEventListener('error', () => { wrap.hidden = true; if (steps) steps.hidden = false; });
 
