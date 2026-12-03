@@ -34,7 +34,7 @@ python scripts/media/make-media.py --only audio   # images | audio | video 중 �
 |---|---|---|---|
 | 혜택 이미지 | `img/benefits/<혜택 id>.webp` (아래 표) | WebP, 가로 800px 내외, 150KB 이하 | 임시 |
 | 장면 이미지 | `img/scenes/scene-1.webp` ~ `scene-4.webp` | WebP, 16:10, 150KB 이하 | 임시 |
-| 음성 | `audio/<혜택 id>.mp3` (아래 표) | mp3, 모노, 64~96kbps | 임시 |
+| 음성 | `audio/<혜택 id>.mp3` (아래 표) | mp3, 모노, 64~96kbps | 팀 제작 19개(클로바더빙) · 시트 추가분 benefit-021~027은 없음 |
 | 영상 | `video/intro.mp4` | H.264/AAC, 720p, 10MB 이하 | 임시 |
 | 영상 포스터 | `video/intro-poster.webp` | 영상 첫 화면 캡처 | 임시 |
 | 영상 자막 | `video/intro.ko.vtt` | WebVTT, 한 큐 2줄 이하 | 임시 (영상 길이에 맞춤) |
@@ -81,5 +81,6 @@ python scripts/media/make-media.py --only audio   # images | audio | video 중 �
 | 파일 | 제작 도구 | 생성일 | 프롬프트 요약 | 이용 조건 확인일 / 확인 내용 |
 |---|---|---|---|---|
 | 임시 파일 전체 (`assets/temp-media.json`) | 직접 작성한 SVG + Pillow·PyMuPDF(이미지), Windows 기본 음성 Microsoft Heami + LAME(음성), PyAV/FFmpeg(영상) | 2026-11-26 | 혜택·분야별 단순 일러스트, 대본은 `audioScript` 그대로 | (팀 확인 필요) / Windows 음성의 공개 사이트 사용 조건 |
+| 혜택 음성 19개 (`audio/<id>.mp3`, 007 DDP 제외) | 클로바더빙(CLOVA Dubbing) | 2026-12-04 | 각 혜택 `audioScript` 대본을 읽음 (mp3 모노 48kHz, 약 22~32초) | (팀 확인 필요) / 클로바더빙 결과물의 공개 웹사이트 사용 조건 |
 | (예) img/benefits/yonggah-hotpot.webp | (도구 이름) | YYYY-MM-DD | 훠궈 냄비와 재료, 로고·글자 없음 | YYYY-MM-DD / 공개 웹사이트 사용 가능 여부 |
 | | | | | |
