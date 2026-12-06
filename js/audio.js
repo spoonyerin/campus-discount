@@ -1,5 +1,5 @@
 // 음성 안내·안내 영상 재생 제어
-// 원칙: 소리 있는 자동재생은 사용자 제스처('상세 보기' 클릭) 때만 시도하고, 막히면 조용히 ▶ 버튼을 보여 준다.
+// 원칙: 소리는 자동으로 재생하지 않는다. 강의실·도서관 등 조용한 곳에서도 쓰도록 사용자가 ▶ 버튼을 눌러야 재생된다.
 
 let active = null; // 현재 상세 패널의 <audio>
 
@@ -17,9 +17,8 @@ export function stopVoice() {
  * 상세 패널의 음성 영역(#voice)을 연결한다.
  * @param {HTMLElement} root  상세 패널 컨테이너
  * @param {string|null} src   mp3 경로 (없으면 영역 숨김)
- * @param {{autoplay:boolean}} opts
  */
-export function setupVoice(root, src, { autoplay }) {
+export function setupVoice(root, src) {
   stopVoice();
   const section = root.querySelector('#voice');
   const audio = root.querySelector('#voice-audio');
@@ -46,17 +45,6 @@ export function setupVoice(root, src, { autoplay }) {
 
   audio.preload = 'metadata';
   audio.src = src;
-
-  if (autoplay) {
-    audio.play().catch((err) => {
-      if (!isCurrent()) return;
-      if (err && err.name === 'NotAllowedError') {
-        show();
-        status.textContent = '자동 재생이 차단되었어요. ▶ 버튼을 눌러 들어 보세요.';
-      }
-      // 그 밖의 오류(파일 없음 등)는 error 이벤트에서 영역을 숨긴다.
-    });
-  }
 }
 
 /**

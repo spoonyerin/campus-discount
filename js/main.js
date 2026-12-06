@@ -136,7 +136,7 @@ function showNotice(text) {
 
 // ----- 상세 -----
 
-/** '상세 보기' 클릭(사용자 제스처) → 음성 자동 재생 시도 */
+/** '상세 보기' 클릭 → 상세 열기 (음성은 사용자가 ▶ 버튼으로 재생) */
 function openFromClick(id) {
   if (detail.openId) {
     history.replaceState(null, '', `#/benefit/${id}`); // 상세 안에서 전환: 기록을 늘리지 않음
@@ -145,10 +145,10 @@ function openFromClick(id) {
     detail.pushed = true;
     detail.returnId = id;
   }
-  showDetail(id, { autoplay: true });
+  showDetail(id);
 }
 
-function showDetail(id, { autoplay }) {
+function showDetail(id) {
   const b = state.benefits.find((x) => x.id === id);
   if (!b) { handleInvalid(id); return; }
   showNotice('');
@@ -173,7 +173,7 @@ function showDetail(id, { autoplay }) {
   dialog.scrollTop = 0;
   $('detail-title').focus();
   document.title = `${b.name} — 캠퍼스할인.zip`;
-  setupVoice(content, b.media && b.media.audio, { autoplay });
+  setupVoice(content, b.media && b.media.audio);
 }
 
 function closeDetail({ fromHistory = false } = {}) {
@@ -210,7 +210,7 @@ function route() {
   if (m) {
     let id;
     try { id = decodeURIComponent(m[1]); } catch { id = m[1]; }
-    if (detail.openId !== id) showDetail(id, { autoplay: false });
+    if (detail.openId !== id) showDetail(id);
   } else if ($('detail').open) {
     closeDetail({ fromHistory: true });
   }
